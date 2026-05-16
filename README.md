@@ -30,23 +30,39 @@ docker pull soulteary/ai-token-calculator:v1.0.0
 
 使用方式有很多种。
 
+### 源码编译
+
+```bash
+git clone https://github.com/soulteary/ai-token-calculator.git
+cd ai-token-calculator
+
+# 编译
+go build -ldflags "-w -s"
+
+# 运行（默认端口 8080）
+./ai-token-calculator
+
+# 指定端口
+PORT=3000 ./ai-token-calculator
+
+# 调试模式（从本地 ./public/ 目录提供服务，方便前端开发调试）
+DEBUG=on ./ai-token-calculator
+```
+
+然后打开浏览器访问 `localhost:8080` 就好啦。
+
 ### Docker
 
 ```bash
 # 下载
 docker pull soulteary/ai-token-calculator:v1.0.0
 # 运行
-docker run -p 8080:8080 soulteary/ai-token-calculator:v1.0.0 
+docker run -p 8080:8080 soulteary/ai-token-calculator:v1.0.0
 ```
-
-然后打开浏览器访问 `localhost:8080` 就好啦。
 
 你也可以使用下面的 Compose 文件，来启动容器。
 
-
 ```yaml
-version: "3"
-
 services:
   web:
     image: soulteary/ai-token-calculator:v1.0.0
@@ -60,15 +76,12 @@ services:
 
 ```bash
 git clone https://github.com/soulteary/ai-token-calculator.git
-
 cd ai-token-calculator
 ```
 
 然后使用 Nginx 来快速使用这个项目，如果你使用 Docker，可以使用类似 [./docker-compose.nginx.yml](./docker-compose.nginx.yml) 中的方式：
 
 ```yaml
-version: "3"
-
 services:
   web:
     image: nginx:1.25.3-alpine
